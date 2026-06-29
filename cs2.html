@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>CS2 Session Tracker</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    /* CS2 specific overrides */
+    .goal-title {
+      color: #fca000;
+    }
+    .text-gold {
+      color: #fca000 !important;
+    }
+    .progress-fill {
+      background: linear-gradient(90deg, #fca000, #ffb732);
+    }
+    .match-item.win {
+      border-bottom: 2px solid #fca000;
+    }
+    .match-item.win .match-result-badge {
+      background: #fca000;
+      color: #111;
+    }
+    .match-item.loss {
+      border-bottom: 2px solid #555;
+    }
+    .match-item.loss .match-result-badge {
+      background: #333;
+      color: #FFF;
+    }
+    
+    .kda-box {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background: #111;
+        border-radius: 6px;
+        padding: 8px 12px;
+        margin-top: 10px;
+    }
+    
+    .kda-stat {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .kda-label {
+        font-size: 9px;
+        color: #888;
+        font-weight: 700;
+    }
+    
+    .kda-value {
+        font-size: 14px;
+        font-weight: 800;
+        color: #FFF;
+    }
+  </style>
+</head>
+<body>
+  <div class="overlay-container cs2-theme">
+    <div class="header drag-area">
+      <div class="goal-title" id="cs2-status">WAITING FOR CS2...</div>
+      <div class="header-actions">
+        <div class="back-btn" id="back-btn" style="-webkit-app-region: no-drag; cursor: pointer; padding: 0 4px; font-weight: bold; color: #fca000;">⮌</div>
+        <div class="close-btn" id="close-btn">×</div>
+      </div>
+    </div>
+    
+    <div class="rank-section">
+      <div class="rank-icon-wrapper" style="width: 50px; height: 50px;">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/1b/Counter-Strike_2_icon.svg/512px-Counter-Strike_2_icon.svg.png" alt="CS2" class="rank-icon" id="rank-img">
+      </div>
+      <div class="rank-details">
+        <h2 id="match-score">0 - 0</h2>
+        <div class="lp-info">
+          <span class="lp-badge" id="map-name" style="color: #111; background: #fca000;">Waiting</span>
+          <span class="divisions-text" id="match-phase">In Menus</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="kda-box">
+        <div class="kda-stat">
+            <span class="kda-label">KILLS</span>
+            <span class="kda-value" id="stat-k">0</span>
+        </div>
+        <div class="kda-stat">
+            <span class="kda-label">DEATHS</span>
+            <span class="kda-value" id="stat-d">0</span>
+        </div>
+        <div class="kda-stat">
+            <span class="kda-label">ASSISTS</span>
+            <span class="kda-value" id="stat-a">0</span>
+        </div>
+        <div class="kda-stat">
+            <span class="kda-label">ADR</span>
+            <span class="kda-value" id="stat-adr">0</span>
+        </div>
+    </div>
+
+    <div class="stats-row" style="margin-top: 15px;">
+      <div class="stat-box">
+        <div class="stat-label">SESSION</div>
+        <div class="stat-value" id="session-record">0W • 0L</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">WIN RATE</div>
+        <div class="stat-value" id="win-rate">0%</div>
+      </div>
+    </div>
+
+    <div class="recent-matches">
+      <div style="font-size: 10px; font-weight: 700; color: #666; margin-bottom: 8px; letter-spacing: 1px;">LAST 5 MATCHES</div>
+      <div class="match-history" id="match-history-container">
+        <!-- Match history populated by JS -->
+      </div>
+    </div>
+
+    <div class="footer">
+      <div class="footer-stat">
+        <span class="footer-label">TIMER</span>
+        <div style="display: flex; gap: 4px; align-items: center;">
+            <span class="footer-value" id="session-timer">00:00:00</span>
+            <button id="start-btn" style="background: #fca000; color: #111; border: none; font-size: 8px; font-weight: 800; padding: 2px 6px; border-radius: 4px; cursor: pointer; -webkit-app-region: no-drag;">START</button>
+        </div>
+      </div>
+      <div class="footer-stat align-right">
+        <span class="footer-label">GAMES</span>
+        <span class="footer-value text-gold" id="total-games">0</span>
+      </div>
+    </div>
+  </div>
+
+  <script src="cs2_renderer.js"></script>
+</body>
+</html>

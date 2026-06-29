@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LoL Overlay</title>
+  <link rel="stylesheet" href="styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="overlay-container league-theme">
+    <div class="header drag-area">
+      <div class="goal-title" id="goal-display-title">WAITING FOR LEAGUE...</div>
+      <div class="header-actions">
+        <div class="back-btn" id="back-btn" style="-webkit-app-region: no-drag; cursor: pointer; padding: 0 4px; font-weight: bold; color: #E2C063;">⮌</div>
+        <div class="settings-btn" id="settings-btn">⚙</div>
+        <div class="close-btn" id="close-btn">×</div>
+      </div>
+    </div>
+    
+    <div class="rank-section">
+      <div class="rank-icon-wrapper">
+        <img src="https://raw.communitydragon.org/latest/plugins/rcp-fe-lol-shared-components/global/default/unranked.png" alt="Rank" class="rank-icon" id="rank-img">
+      </div>
+      <div class="rank-details">
+        <h2 id="current-rank-text">Unranked</h2>
+        <div class="lp-info">
+          <span class="lp-badge" id="current-lp-text">0 LP</span>
+          <span class="divisions-text" id="divisions-left-text"></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="progress-container">
+      <div class="progress-bar">
+        <div class="progress-fill" style="width: 27%;" id="progress-fill"></div>
+      </div>
+      <div class="progress-labels">
+        <span id="rank-lower">Bronze IV</span>
+        <span class="progress-percent" id="progress-percent">27%</span>
+        <span id="rank-higher">Silver IV</span>
+      </div>
+    </div>
+
+    <div class="history-section">
+      <h3>LAST 5 GAMES</h3>
+      <div class="match-history" id="match-history-container">
+        <!-- populated by js -->
+      </div>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-label">SESSION</div>
+        <div class="stat-value" id="session-record">0W • 0L</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">WIN RATE</div>
+        <div class="stat-value text-gold" id="win-rate">0%</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">NET LP</div>
+        <div class="stat-value text-green" id="net-lp">0</div>
+      </div>
+    </div>
+
+    <div class="footer">
+      <div class="footer-stat">
+        <span class="footer-label">TIMER</span>
+        <div class="timer-wrapper" style="display: flex; gap: 8px; align-items: center;">
+          <span class="footer-value text-gold" id="session-timer">00:00:00</span>
+          <button id="start-btn" class="start-btn">START</button>
+        </div>
+      </div>
+      <div class="divider"></div>
+      <div class="footer-stat align-right">
+        <span class="footer-label">GAMES</span>
+        <span class="footer-value text-gold" id="total-games">0</span>
+      </div>
+    </div>
+
+    <!-- Settings Panel -->
+    <div class="settings-panel hidden" id="settings-panel">
+      <div class="settings-header">CONFIG</div>
+      <div class="input-group">
+        <label>Goal Rank</label>
+        <select id="input-goal">
+          <option value="Silver">Silver</option>
+          <option value="Gold">Gold</option>
+          <option value="Platinum">Platinum</option>
+          <option value="Emerald">Emerald</option>
+          <option value="Diamond">Diamond</option>
+          <option value="Master">Master</option>
+        </select>
+      </div>
+      <button class="save-btn" id="save-settings-btn">SAVE</button>
+    </div>
+  </div>
+
+  <script src="league_renderer.js"></script>
+</body>
+</html>
